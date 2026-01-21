@@ -13,8 +13,8 @@ import { ProductsModule } from './modules/products/products.module';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         uri: configService.get<string>('MONGO_URL'),
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
+
+
       }),
     }),
     AuthModule,
