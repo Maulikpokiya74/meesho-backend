@@ -26,6 +26,6 @@ export class AuthService {
     const match = await bcrypt.compare(password, store.password);
     if (!match) throw new UnauthorizedException('Invalid credentials');
     const token = await this.jwt.signAsync({ sub: store._id.toString(), name: store.name });
-    return { token };
+    return { token, storeId: store._id.toString() };
   }
 }
