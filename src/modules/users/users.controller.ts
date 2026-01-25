@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from './users.service';
 
 @Controller('users')
@@ -29,5 +29,13 @@ export class UsersController {
     @Body() body: { password: string },
   ) {
     return this.users.verifyPassword(id, body.password);
+  }
+
+  @Get('entries')
+  getEntries(@Query('id') id: string, @Query('mode') mode: string) {
+    if (mode !== 'view') {
+      throw new UnauthorizedException('Invalid mode');
+    }
+    return this.users.getEntries(id);
   }
 }

@@ -54,4 +54,10 @@ export class UsersService {
     if (user.password !== password) throw new UnauthorizedException('Invalid password');
     return { ok: true };
   }
+
+  async getEntries(userId: string) {
+    const user = await this.userModel.findById(userId);
+    if (!user) throw new UnauthorizedException('User not found');
+    return { entries: user.entries };
+  }
 }
